@@ -463,9 +463,13 @@ export function RecipeFormModal({
                 {initialRecipe ? 'Edit Recipe' : 'New Recipe'}
               </h2>
               <p className="text-xs text-[#515B55] mt-0.5">
-                {mode === 'import'
+                {mode === 'import' && importSourceMode === 'url'
                   ? 'Paste a recipe link to extract only meal prep images, ingredients, and steps — no ads.'
-                  : 'Define base serving amounts once — Mise scales ingredients and calculates macros automatically.'}
+                  : mode === 'import' && importSourceMode === 'pdf'
+                    ? 'Upload a saved recipe PDF or photo to scan ingredients, quantities, and steps cleanly.'
+                    : mode === 'import' && importSourceMode === 'paste'
+                      ? 'Paste copied recipe text to organize ingredients, quantities, and numbered steps.'
+                      : 'Define base serving amounts once — Simmerly scales ingredients and calculates macros automatically.'}
               </p>
             </div>
             <button
@@ -479,7 +483,7 @@ export function RecipeFormModal({
           </div>
 
           {!initialRecipe && (
-            <div className="flex items-center gap-1 p-1 bg-[#EEF1EF] rounded-lg w-fit">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#EEF1EF] rounded-lg w-fit">
               <button
                 type="button"
                 onClick={() => setMode('manual')}
@@ -493,9 +497,14 @@ export function RecipeFormModal({
               </button>
               <button
                 type="button"
-                onClick={() => setMode('import')}
+                onClick={() => {
+                  setMode('import');
+                  setImportSourceMode('url');
+                  setImportError('');
+                  setImportBlocked(false);
+                }}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                  mode === 'import'
+                  mode === 'import' && importSourceMode === 'url'
                     ? 'bg-white text-[#151A17] shadow-xs'
                     : 'text-[#515B55] hover:text-[#151A17]'
                 }`}
@@ -503,41 +512,18 @@ export function RecipeFormModal({
                 <Globe className="w-3.5 h-3.5" />
                 Import from Website
               </button>
-            </div>
-          )}
-        </div>
-
-        {mode === 'import' ? (
-          <div className="p-6 space-y-6 max-h-[76vh] overflow-y-auto">
-            {/* Import Source Switcher */}
-            <div className="flex flex-wrap items-center gap-1.5 border-b border-[#DFE4E1] pb-3">
               <button
                 type="button"
                 onClick={() => {
-                  setImportSourceMode('url');
-                  setImportError('');
-                  setImportBlocked(false);
-                }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                  importSourceMode === 'url'
-                    ? 'bg-[#EAF3EE] text-[#1B5E42]'
-                    : 'text-[#515B55] hover:bg-[#F3F5F4] hover:text-[#151A17]'
-                }`}
-              >
-                <Globe className="w-3.5 h-3.5" />
-                Website Link
-              </button>
-              <button
-                type="button"
-                onClick={() => {
+                  setMode('import');
                   setImportSourceMode('pdf');
                   setImportError('');
                   setImportBlocked(false);
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                  importSourceMode === 'pdf'
-                    ? 'bg-[#EAF3EE] text-[#1B5E42]'
-                    : 'text-[#515B55] hover:bg-[#F3F5F4] hover:text-[#151A17]'
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  mode === 'import' && importSourceMode === 'pdf'
+                    ? 'bg-white text-[#151A17] shadow-xs'
+                    : 'text-[#515B55] hover:text-[#151A17]'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
@@ -546,21 +532,26 @@ export function RecipeFormModal({
               <button
                 type="button"
                 onClick={() => {
+                  setMode('import');
                   setImportSourceMode('paste');
                   setImportError('');
                   setImportBlocked(false);
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                  importSourceMode === 'paste'
-                    ? 'bg-[#EAF3EE] text-[#1B5E42]'
-                    : 'text-[#515B55] hover:bg-[#F3F5F4] hover:text-[#151A17]'
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  mode === 'import' && importSourceMode === 'paste'
+                    ? 'bg-white text-[#151A17] shadow-xs'
+                    : 'text-[#515B55] hover:text-[#151A17]'
                 }`}
               >
                 <ClipboardPaste className="w-3.5 h-3.5" />
                 Paste Text
               </button>
             </div>
+          )}
+        </div>
 
+        {mode === 'import' ? (
+          <div className="p-6 space-y-6 max-h-[76vh] overflow-y-auto">
             {importSourceMode === 'url' ? (
               <form onSubmit={handleExtractFromUrl} className="flex flex-col sm:flex-row gap-2.5">
                 <div className="relative flex-1">

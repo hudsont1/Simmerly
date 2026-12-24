@@ -459,7 +459,7 @@ export function formatGroceryListPlainText(
   items: CompiledGroceryItem[]
 ): string {
   const activeItems = items.filter((i) => !i.coveredByPantry);
-  const lines: string[] = [`Mise Grocery List — ${weekLabel}`, ''];
+  const lines: string[] = [`Simmerly Grocery List — ${weekLabel}`, ''];
   for (const cat of GROCERY_CATEGORIES) {
     const group = activeItems.filter((i) => i.category === cat.key);
     if (group.length === 0) continue;

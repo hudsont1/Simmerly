@@ -661,7 +661,7 @@ function MiseApp() {
             onClick={() => setView('planner')}
             className="font-display text-2xl font-semibold tracking-tight text-[#151A17] whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Mise
+            Simmerly
           </button>
 
           {/* Zone 2: Clean single-line text nav links */}
@@ -826,7 +826,7 @@ function MiseApp() {
 
       {/* Quiet Footer */}
       <footer className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 border-t border-[#DFE4E1] mt-10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E7872] no-print">
-        <span className="font-display text-sm text-[#151A17]">Mise</span>
+        <span className="font-display text-sm text-[#151A17]">Simmerly</span>
         <span>Weekly meal prep, dynamic serving scaling, and categorized grocery lists.</span>
       </footer>
 

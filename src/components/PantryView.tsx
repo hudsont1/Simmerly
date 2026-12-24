@@ -197,7 +197,7 @@ export function PantryView({
           <p className="text-sm text-[#515B55] max-w-md mx-auto">
             {query
               ? 'Try another search term.'
-              : 'Log ingredients you already have at home above so Mise automatically deducts them from your shopping list.'}
+              : 'Log ingredients you already have at home above so Simmerly automatically deducts them from your shopping list.'}
           </p>
         </div>
       ) : (
