@@ -1,0 +1,355 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user account metadata for syncing meal plans and preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "seededStarter": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "displayName", "seededStarter", "createdAt", "updatedAt"]
+    },
+    "Recipe": {
+      "title": "Recipe",
+      "description": "A user's saved recipe with scalable ingredient amounts, steps, and meal metadata.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "mealType": {
+          "type": "string",
+          "enum": ["breakfast", "lunch", "dinner", "snack"]
+        },
+        "prepMinutes": {
+          "type": "number"
+        },
+        "cookMinutes": {
+          "type": "number"
+        },
+        "baseServings": {
+          "type": "number"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "galleryImages": {
+          "type": "array"
+        },
+        "sourceUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "tags": {
+          "type": "array"
+        },
+        "ingredients": {
+          "type": "array"
+        },
+        "instructions": {
+          "type": "array"
+        },
+        "isFavorite": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "description",
+        "mealType",
+        "prepMinutes",
+        "cookMinutes",
+        "baseServings",
+        "imageUrl",
+        "tags",
+        "ingredients",
+        "instructions",
+        "isFavorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealSlot": {
+      "title": "Meal Slot",
+      "description": "A scheduled recipe placed on a specific week, day, and meal period with custom serving scaling.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "day": {
+          "type": "string",
+          "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+        },
+        "mealPeriod": {
+          "type": "string",
+          "enum": ["breakfast", "lunch", "dinner"]
+        },
+        "recipeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "servings": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "weekKey",
+        "day",
+        "mealPeriod",
+        "recipeId",
+        "servings",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GroceryChecked": {
+      "title": "Grocery Checked State",
+      "description": "Persists whether an auto-compiled grocery item has been checked off for a given week.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "checked": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "weekKey", "checked", "updatedAt"]
+    },
+    "CustomGroceryItem": {
+      "title": "Custom Grocery Item",
+      "description": "Manual non-recipe grocery item added by the user for a given week.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "amount": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "category": {
+          "type": "string",
+          "enum": ["produce", "protein", "dairy", "grains", "pantry", "spices", "other"]
+        },
+        "checked": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "weekKey",
+        "name",
+        "amount",
+        "unit",
+        "category",
+        "checked",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PantryItem": {
+      "title": "Pantry Item",
+      "description": "An ingredient the user already has at home, subtracted automatically from compiled grocery lists.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "amount": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "category": {
+          "type": "string",
+          "enum": ["produce", "protein", "dairy", "grains", "pantry", "spices", "other"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "name", "amount", "unit", "category", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private owner-only user profile document storing display metadata and starter seed guard."
+    },
+    "/users/{userId}/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/Recipe" },
+      "description": "User's private recipe library."
+    },
+    "/users/{userId}/mealSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/MealSlot" },
+      "description": "User's scheduled meal slots across weeks."
+    },
+    "/users/{userId}/groceryChecked/{itemKey}": {
+      "schema": { "$ref": "#/entities/GroceryChecked" },
+      "description": "Per-week checked state for auto-compiled grocery items."
+    },
+    "/users/{userId}/customGroceries/{itemId}": {
+      "schema": { "$ref": "#/entities/CustomGroceryItem" },
+      "description": "Manual non-recipe grocery items per week."
+    },
+    "/users/{userId}/pantryItems/{itemId}": {
+      "schema": { "$ref": "#/entities/PantryItem" },
+      "description": "Ingredients currently stocked at home for grocery list subtraction."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Mise",
+  "description": "Weekly meal-prep and recipe planner to save favorite recipes, scale ingredients by serving count, drag meals onto a 7-day calendar, and auto-compile a categorized grocery checklist.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
